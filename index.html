@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSX Tilt License Plate Bracket | Zero-Drill Solution</title>
+  <style>
+    :root {
+      --bg-main: #0b0c0e;
+      --bg-card: #14161a;
+      --accent-red: #e60000;
+      --accent-red-hover: #cc0000;
+      --text-bright: #ffffff;
+      --text-muted: #9aa0a6;
+      --border: #262930;
+      --container-max: 1000px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-bright);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(11, 12, 14, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+    }
+
+    .brand-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-placeholder {
+      width: 36px;
+      height: 36px;
+      border: 1px dashed var(--accent-red);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      color: var(--accent-red);
+      font-weight: 700;
+      background: rgba(230, 0, 0, 0.1);
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-bright);
+    }
+
+    .brand span { color: var(--accent-red); }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent-red); }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 50px 20px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      padding-top: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(230, 0, 0, 0.15);
+      color: var(--accent-red);
+      border: 1px solid var(--accent-red);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .product-preview-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 32px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: var(--accent-red); }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: var(--text-bright);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .media-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .media-card:hover { border-color: var(--accent-red); }
+
+    .gif-placeholder {
+      width: 100%;
+      height: 200px;
+      background: #1a1d24;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .media-card-content {
+      padding: 20px;
+    }
+
+    .media-card-content h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: var(--text-bright);
+    }
+
+    .media-card-content p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .note-callout {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .specs-about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-card h3 {
+      font-size: 1.1rem;
+      color: var(--text-bright);
+      margin-bottom: 12px;
+    }
+
+    .about-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .specs-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .specs-table tr:last-child td { border-bottom: none; }
+
+    .specs-table td:first-child {
+      font-weight: 600;
+      color: var(--text-bright);
+      width: 40%;
+    }
+
+    .specs-table td:last-child {
+      color: var(--text-muted);
+    }
+
+    .plate-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+
+    .plate-card:hover { border-color: var(--accent-red); }
+
+    .plate-card h4 {
+      color: var(--text-bright);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .plate-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .faq-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .accordion-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .accordion-item:hover { border-color: var(--accent-red); }
+
+    .accordion-item details summary {
+      padding: 18px 20px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text-bright);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    .accordion-item details summary::-webkit-details-marker { display: none; }
+
+    .accordion-item details summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--accent-red);
+      transition: transform 0.2s;
+    }
+
+    .accordion-item details[open] summary::after { content: "−"; }
+
+    .accordion-content {
+      padding: 0 20px 18px 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(38, 41, 48, 0.5);
+      margin-top: 4px;
+      padding-top: 14px;
+    }
+
+    .legal-content h4 {
+      color: var(--text-bright);
+      margin: 16px 0 6px 0;
+      font-size: 0.95rem;
+    }
+
+    .legal-content h4:first-child { margin-top: 4px; }
+
+    .legal-content p {
+      font-size: 0.84rem;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent-red);
+      color: var(--text-bright);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+      text-align: center;
+    }
+
+    .btn:hover { background-color: var(--accent-red-hover); }
+
+    .btn-full { display: block; width: 100%; }
+
+    .support-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-top: 40px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .support-card h3 {
+      font-size: 1.1rem;
+      color: var(--text-bright);
+      margin-bottom: 8px;
+    }
+
+    .support-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .contact-link {
+      color: var(--text-bright);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent-red);
+      transition: color 0.2s;
+    }
+
+    .contact-link:hover { color: var(--accent-red); }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--text-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+      z-index: 99;
+    }
+
+    .back-to-top:hover {
+      border-color: var(--accent-red);
+      background-color: #1a1d24;
+      transform: translateY(-2px);
+    }
+
+    .back-to-top svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--accent-red);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 20px;
+    }
+
+    .footer-container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-spacer {
+      flex: 1;
+    }
+
+    .copyright {
+      flex: 2;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    .share-container {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .share-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-bright);
+    }
+
+    .share-icons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .share-icon {
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s, transform 0.2s;
+      text-decoration: none;
+    }
+
+    .share-icon:hover {
+      color: var(--accent-red);
+      transform: translateY(-2px);
+    }
+
+    .share-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      h1 { font-size: 2rem; }
+      .nav-links { display: none; }
+      .specs-about-grid { grid-template-columns: 1fr; }
+      .back-to-top { bottom: 16px; right: 16px; width: 40px; height: 40px; }
+      .footer-container {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .footer-spacer { display: none; }
+      .copyright { flex: none; }
+      .share-container { flex: none; justify-content: center; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <nav>
+    <div class="nav-container">
+      <a href="#top" class="brand-container">
+        <div class="logo-placeholder">LOGO</div>
+        <div class="brand">NSX <span>TILT PLATE</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#positions">Tilt Positions</a></li>
+        <li><a href="#compatibility">Plate Fitment</a></li>
+        <li><a href="#specs">Specs</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#terms">Terms</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container hero" id="overview">
+    <div>
+      <span class="badge">Batch 01 Production Run</span>
+      <h1>Zero-Drill NSX Tilt License Plate Bracket</h1>
+      <p class="hero-subtitle">
+        Custom-designed for Honda/Acura NSX bumper contours. Eliminate bumper sag and preserve your factory bodywork with an adjustable, high-strength steel tilt bracket built for seamless OEM+ integration.
+      </p>
+      <a href="https://buy.stripe.com/your_stripe_link" class="btn">Buy Batch 01 Bracket</a>
+    </div>
+    
+    <div class="product-preview-card">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9aa0a6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21 15 16 10 5 21"/>
+      </svg>
+      <p style="margin-top: 12px; font-size: 0.85rem;">Main Product Photo Placement</p>
+    </div>
+  </div>
+
+  <div class="container" id="features">
+    <h2 class="section-title">Designed for Track & Street</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Zero Universal Compromises</h3>
+        <p>Mounts directly to existing factory mounting points under the bumper with zero drilling required.</p>
+      </div>
+      <div class="card">
+        <h3>No Bumper Sag</h3>
+        <p>Custom-engineered geometry designed specifically around OEM NA1/NA2 bumper contours and hardware for clean fitment.</p>
+      </div>
+      <div class="card">
+        <h3>Durable Steel Construction</h3>
+        <p>Heavy-duty 1.6mm mild steel built to withstand track use and high-speed drag, finished in a matte black coating.</p>
+      </div>
+      <div class="card">
+        <h3>Precision OEM+ Integration</h3>
+        <p>Retains original factory body lines while offering seamless adjustability across standard, angled, and tucked display profiles.</p>
+      </div>
+      <div class="card">
+        <h3>100% Reversible / Zero Body Modifications</h3>
+        <p>Preserves your original bumper with zero drilling, cutting, or permanent modifications. Mounts cleanly to existing factory locations, allowing you to return the front end to a pure stock setup whenever desired.</p>
+      </div>
+      <div class="card">
+        <h3>Complete Hardware Kit Included</h3>
+        <p>Includes all necessary mounting hardware, specialized brackets, and anti-vibration locking fasteners required for a seamless installation. Features a detailed setup guide for direct fitment right out of the box.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="positions">
+    <h2 class="section-title">3-Position Tilt Showcase</h2>
+    <div class="grid-3">
+      <div class="media-card">
+        <div class="gif-placeholder">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#9aa0a6" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span style="margin-top: 8px;">[ GIF 1 PLACEHOLDER ]</span>
+        </div>
+        <div class="media-card-content">
+          <h3>Position 1: Standard Street Running</h3>
+          <p>Pictured is Position 1, featuring standard plate angle set upright at a direct 90° orientation for maximum visibility and legal compliance during daily street driving.</p>
+          <div class="note-callout">
+            Tested across various plate styles. Slim face bracket shown — dedicated face brackets (Standard, JDM, Euro, etc.) available at purchase.
+          </div>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="gif-placeholder">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#9aa0a6" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span style="margin-top: 8px;">[ GIF 2 PLACEHOLDER ]</span>
+        </div>
+        <div class="media-card-content">
+          <h3>Position 2: Aerodynamic Track Tilt</h3>
+          <p>Pictured is Position 2, where the plate is tilted 10° under the front bumper from vertical to optimize airflow and reduce aerodynamic drag at speed.</p>
+          <div class="note-callout">
+            Tested across various plate styles. Slim face bracket shown — dedicated face brackets (Standard, JDM, Euro, etc.) available at purchase.
+          </div>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="gif-placeholder">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#9aa0a6" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span style="margin-top: 8px;">[ GIF 3 PLACEHOLDER ]</span>
+        </div>
+        <div class="media-card-content">
+          <h3>Position 3: Full Photo & Track Tuck</h3>
+          <p>Pictured is Position 3, fully tucked away under the front bumper contour for clean front-end display during photo shoots and closed-course events.</p>
+          <div class="note-callout">
+            Tested across various plate styles. Slim face bracket shown — dedicated face brackets (Standard, JDM, Euro, etc.) available at purchase.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="compatibility">
+    <h2 class="section-title">Supported Plate Styles & Sizes</h2>
+    <div class="plate-card">
+      <h4>Standard Australian Mounting (210mm Spacing)</h4>
+      <p>Mounts directly using the inner two pre-drilled holes set to standard Australian 210mm horizontal spacing. Fits standard-issue, slimline, JDM, USA, and custom formats provided with factory mounting holes.</p>
+    </div>
+    <div class="plate-card">
+      <h4>Full-Size Euro Plates (520mm)</h4>
+      <p>Full-size Euro plates are typically delivered un-drilled from state road authorities. You will need to measure and drill mounting holes at standard 210mm spacing to attach them directly to the faceplate (Euro Mini styles generally come pre-drilled).</p>
+    </div>
+    <div class="plate-card">
+      <h4>Un-Drilled, Specialty & Enamel Plates</h4>
+      <p>If your plates do not feature factory pre-drilled holes (such as authentic vitreous enamel, heritage series, or specific custom display plates), they will not bolt on out of the box. Buyers running un-drilled plates are advised to source an appropriate mounting solution, such as drilling custom mounting points or utilizing a clip-in plate frame/adapter.</p>
+    </div>
+    <div class="plate-card">
+      <h4>International Configurations</h4>
+      <p>Standard US & Japanese 2-bolt pitch plates feature full 3-position adjustment capability.</p>
+    </div>
+  </div>
+
+  <div class="container" id="specs">
+    <h2 class="section-title">Technical Specifications & Engineering</h2>
+    <div class="specs-about-grid">
+      <table class="specs-table">
+        <tr>
+          <td>Chassis Compatibility</td>
+          <td>Honda / Acura NSX (NA1 & NA2 Front Bumpers)</td>
+        </tr>
+        <tr>
+          <td>Material & Thickness</td>
+          <td>Heavy-duty 1.6mm Mild Steel</td>
+        </tr>
+        <tr>
+          <td>Coating & Finish</td>
+          <td>Durable Matte Black Coating</td>
+        </tr>
+        <tr>
+          <td>Installation Method</td>
+          <td>100% Bolt-on to factory mounting points</td>
+        </tr>
+        <tr>
+          <td>In the Box</td>
+          <td>Tilt Bracket Assembly, Hardware Kit, Setup Guide</td>
+        </tr>
+      </table>
+
+      <div class="about-card">
+        <h3>Engineering Note</h3>
+        <p>
+          Developed to solve the common issue of universal bracket sag and unwanted bumper drilling on classic JDM platforms. Every bracket is precision-cad drafted and tested to align directly with factory OEM mounting points, delivering an OEM+ standard of fitment without altering original bodywork.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-container">
+      <div class="accordion-item">
+        <details>
+          <summary>How does the plate attach to the tilt bracket?</summary>
+          <div class="accordion-content">
+            The bracket aligns directly with standard Australian 210mm horizontal hole spacing—utilizing the inner two pre-drilled holes present on almost all state-issued plates (Standard, Slimline, JDM, USA, and Custom styles).
+            <br><br>
+            <em>Note: Full-size 520mm Euro plates are typically issued un-drilled and require drilling at standard 210mm spacing to mount directly. If running un-drilled specialty or enamel heritage plates, buyers are advised to source an appropriate mounting solution, such as custom drilling or utilizing a clip-in backing frame/adapter.</em>
+          </div>
+        </details>
+      </div>
+      <div class="accordion-item">
+        <details>
+          <summary>Does it fit NA1 and NA2?</summary>
+          <div class="accordion-content">Yes, designed around both factory front bumper configurations.</div>
+        </details>
+      </div>
+      <div class="accordion-item">
+        <details>
+          <summary>Do I need to drill my bumper?</summary>
+          <div class="accordion-content">No.</div>
+        </details>
+      </div>
+      <div class="accordion-item">
+        <details>
+          <summary>Does it work with aftermarket bumpers?</summary>
+          <div class="accordion-content">Requires original mounting points from factory, which may still be utilized by aftermarket bumpers.</div>
+        </details>
+      </div>
+      <div class="accordion-item">
+        <details>
+          <summary>What plate sizes can I run?</summary>
+          <div class="accordion-content">Accommodates a wide range of short custom, standard, JDM, and Euro plate sizes. View the full list in our <a href="#compatibility" class="contact-link">Plate Fitment section</a> above.</div>
+        </details>
+      </div>
+      <div class="accordion-item">
+        <details>
+          <summary>Can I return the car to stock?</summary>
+          <div class="accordion-content">Yes, assuming the OEM mounting points haven't otherwise been modified.</div>
+        </details>
+      </div>
+      <div class="accordion-item">
+        <details>
+          <summary>Can I use it on the street?</summary>
+          <div class="accordion-content">The owner must verify local road transport regulations and legal requirements prior to operating on public roads.</div>
+        </details>
+      </div>
+      <div class="accordion-item">
+        <details>
+          <summary>What material is it made from?</summary>
+          <div class="accordion-content">Heavy-duty 1.6mm mild steel.</div>
+        </details>
+      </div>
+      <div class="accordion-item">
+        <details>
+          <summary>Does it include hardware?</summary>
+          <div class="accordion-content">Yes, a complete hardware kit is included.</div>
+        </details>
+      </div>
+      <div class="accordion-item">
+        <details>
+          <summary>Will it work with a front lip?</summary>
+          <div class="accordion-content">Requires original mounting points and spacing from factory, which may still be utilized by aftermarket lips.</div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="text-align: center; max-width: 500px;">
+    <h2>Order Batch 01</h2>
+    <p style="color: var(--text-muted); margin: 10px 0 20px 0; font-size: 0.9rem;">
+      Initial production runs are limited. Every unit includes the complete hardware kit.
+    </p>
+    <a href="https://buy.stripe.com/your_stripe_link" class="btn btn-full">Buy Batch 01 Now</a>
+  </div>
+
+  <div class="container" id="terms">
+    <div class="support-card">
+      <h3>Fitment Questions & Support</h3>
+      <p>
+        Have a specific aftermarket lip or custom bumper setup? For direct fitment verification prior to ordering, reach out via email at <a href="mailto:nsxtiltplate@gmail.com" class="contact-link">nsxtiltplate@gmail.com</a> or message <a href="https://instagram.com/teggy.r" target="_blank" rel="noopener" class="contact-link">@teggy.r</a> on Instagram.
+      </p>
+    </div>
+
+    <div class="faq-container">
+      <div class="accordion-item">
+        <details>
+          <summary style="text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.9rem;">
+            TERMS & CONDITIONS OF SALE – AFTERMARKET HARDWARE & ACCESSORIES (CLICK TO EXPAND)
+          </summary>
+          <div class="accordion-content legal-content">
+            <h4>1. Vehicle Compatibility & Road Legality Disclaimer</h4>
+            <p>(a) The Customer is solely responsible for determining whether the Product complies with relevant state or territory road transport legislation (e.g., VicRoads, Transport for NSW, TMR QLD) and Australian Design Rules (ADRs) prior to installation.</p>
+            <p>(b) The Seller makes no representation or warranty that the Product is compliant with local laws regarding licence plate angle, height, lighting, or visual obstruction when mounted on the Customer's specific vehicle configuration.</p>
+            <p>(c) Where a product is used on public roads, track days, or off-road, the Customer assumes all regulatory risks, including any defect notices, roadworthiness failures, or police fines.</p>
+
+            <h4>2. Professional Installation & Maintenance</h4>
+            <p>(a) All products must be installed strictly in accordance with provided guidelines using appropriate mounting points, OEM hardware, or supplied fasteners.</p>
+            <p>(b) The Customer agrees to perform routine safety checks on the Product (checking bolt torque, fastener tightness, and checking for signs of fatigue or looseness) prior to operating the vehicle.</p>
+            <p>(c) The Seller accepts no responsibility for product detachment, damage, or failure caused by improper installation, lack of thread-locking compound where recommended, over-torquing, or vehicle modification.</p>
+
+            <h4>3. Assumption of Risk</h4>
+            <p>To the maximum extent permitted by law, the Customer voluntarily assumes all risks associated with the fitting, use, or misuse of the Product, including (but not limited to) property damage, vehicle bumper/paint damage, detachment at high speeds, or third-party claims resulting from inadequate installation or lack of maintenance.</p>
+
+            <h4>4. Australian Consumer Law & Limitation of Liability</h4>
+            <p>(a) Our goods come with guarantees that cannot be excluded under the Australian Consumer Law (ACL). You are entitled to a replacement or refund for a major failure and compensation for any other reasonably foreseeable loss or damage. You are also entitled to have the goods repaired or replaced if the goods fail to be of acceptable quality and the failure does not amount to a major failure.</p>
+            <p>(b) To the fullest extent permitted by law, the Seller’s total liability for any claim arising out of or related to the Product—whether in contract, tort (including negligence), or statutory duty—is strictly limited, at the Seller's option, to:</p>
+            <p style="padding-left: 15px;">(i) Replacing the Product or supplying equivalent goods; or<br>(ii) Refunding the purchase price paid for the Product.</p>
+            <p>(c) Under no circumstances shall the Seller be liable for indirect, incidental, or consequential damages, including loss of vehicle use, panel shop labour costs, or mechanical repair fees.</p>
+
+            <h4>5. Governing Law</h4>
+            <p>These Terms are governed by and construed in accordance with the laws of Victoria, Australia. Any disputes arising in connection with these Terms shall be subject to the exclusive jurisdiction of the courts of Victoria.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <a href="#top" class="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </a>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-spacer"></div>
+
+      <div class="copyright">
+        © 2026 NSX Tilt Plate Bracket. Precision OEM+ Engineering | Melbourne, Australia. All Rights Reserved.
+      </div>
+      
+      <div class="share-container">
+        <span class="share-title">Share This Page</span>
+        <div class="share-icons">
+          <a href="https://www.facebook.com/sharer/sharer.php?u=YOUR_URL_HERE" target="_blank" rel="noopener" class="share-icon" aria-label="Share on Facebook">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://twitter.com/intent/tweet?url=YOUR_URL_HERE&text=Check%20out%20the%20Zero-Drill%20NSX%20Tilt%20License%20Plate%20Bracket!" target="_blank" rel="noopener" class="share-icon" aria-label="Share on X">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=YOUR_URL_HERE" target="_blank" rel="noopener" class="share-icon" aria-label="Share on LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.72a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"/></svg>
+          </a>
+          <a href="https://api.whatsapp.com/send?text=Check%20out%20the%20Zero-Drill%20NSX%20Tilt%20License%20Plate%20Bracket!%20YOUR_URL_HERE" target="_blank" rel="noopener" class="share-icon" aria-label="Share on WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          </a>
+          <a href="mailto:?subject=Zero-Drill%20NSX%20Tilt%20License%20Plate%20Bracket&body=Check%20this%20out:%20YOUR_URL_HERE" class="share-icon" aria-label="Share via Email">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+          <a href="https://www.reddit.com/submit?url=YOUR_URL_HERE&title=Zero-Drill%20NSX%20Tilt%20License%20Plate%20Bracket" target="_blank" rel="noopener" class="share-icon" aria-label="Share on Reddit">
+            <svg viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.562-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.688-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.197-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
